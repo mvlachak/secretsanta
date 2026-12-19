@@ -1,8 +1,9 @@
 // Gives the app on Vercel access to one D1 database over HTTPS.
 // Every request needs the bearer token stored in the DB_TOKEN secret.
 //
-// POST /query  { sql, params }               -> { rows }
-// POST /batch  { queries: [{ sql, params }] } -> { results: [{ rows }] }
+// POST /query  { sql, params }                -> { rows }
+// POST /query  { sql, params, method: "run" } -> { rows: [], changes }
+// POST /batch  { queries: [{ sql, params }] } -> { results: [{ rows, changes }] }
 //
 // A batch is one transaction: if any statement fails, none of them apply.
 // Rows are arrays of column values, the shape Drizzle's sqlite-proxy expects.
@@ -52,6 +53,10 @@ export default {
     try {
       if (pathname === "/query") {
         if (!isQuery(body)) return json({ error: "Invalid query" }, 400);
+        if (body.method === "run") {
+          const { meta } = await prepare(env.DB, body).run();
+          return json({ rows: [], changes: meta.changes });
+        }
         return json({ rows: await prepare(env.DB, body).raw() });
       }
 
@@ -71,6 +76,7 @@ export default {
         return json({
           results: results.map((r) => ({
             rows: (r.results ?? []).map((row) => Object.values(row)),
+            changes: r.meta.changes,
           })),
         });
       }
