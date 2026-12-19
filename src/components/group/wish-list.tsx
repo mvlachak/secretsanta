@@ -14,7 +14,7 @@ function WishFields({ id, wish }: { id: string; wish?: Wish }) {
     <>
       <Field>
         <FieldLabel htmlFor={`${id}-text`}>{wish ? "Wish" : "Add a wish"}</FieldLabel>
-        <Input id={`${id}-text`} name="text" defaultValue={wish?.text} placeholder="Wool socks, size 42" required maxLength={200} />
+        <Input id={`${id}-text`} name="text" defaultValue={wish?.text} autoFocus={Boolean(wish)} placeholder="Wool socks, size 42" required maxLength={200} />
       </Field>
       <Field>
         <FieldLabel htmlFor={`${id}-url`}>Link (optional)</FieldLabel>
