@@ -1,0 +1,38 @@
+{
+  // One Worker and one D1 database per environment. Always pass --env.
+  // Database ids are identifiers, not secrets. DB_TOKEN is a Worker secret.
+  "name": "secretsanta-db",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "development": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "secretsanta-development",
+          "database_id": "09e5380d-0eb6-4fd3-95fe-e1aa09cf5d28"
+        }
+      ]
+    },
+    "preview": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "secretsanta-preview",
+          "database_id": "392e415a-84ca-4c96-a0a3-09bb67aac104"
+        }
+      ]
+    },
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "secretsanta-production",
+          "database_id": "ed8fadb0-8188-472e-bbc2-f4d83ea98727"
+        }
+      ]
+    }
+  }
+}
