@@ -28,9 +28,8 @@ Colours, type, spacing and corners come from its tokens.
 ### Commands
 
 - `npm run dev`: run the app. Get the development settings first with `vercel env pull .env.local`.
-- `npm test`: test the draw.
-- `npm run test:e2e`: play the whole story with several people in Microsoft Edge. Needs the app on
-  localhost:3000 with an empty local database. It refuses to run against any other. See `tests/e2e.mjs`.
+- `npm test`: unit tests, in `src/**/*.test.ts`.
+- GitHub runs lint, types and unit tests on every pull request. Keep the tests few: core functionality only.
 - `npm run lint`
 - `npm run db:generate`: write a migration after changing `src/lib/db/schema.ts`. Read it before applying.
 - `npm run db:migrate`: apply migrations. `npm run build` does this first, so every deployment updates its own database.
