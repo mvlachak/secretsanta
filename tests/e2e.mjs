@@ -101,8 +101,11 @@ await check("signed out, private pages go to sign-in", async () => {
 });
 invite = undefined;
 await check("organiser signs up and starts a group", async () => {
-  await olive.goto("/sign-up");
+  await olive.goto("/");
+  await olive.getByRole("link", { name: "Start a group" }).click();
   await signUp(olive, "Olive Organiser");
+  await olive.waitForURL(`${base}/groups/new`);
+  await olive.getByRole("link", { name: "My groups" }).click();
   await olive.getByText("No groups yet").waitFor();
   await shot(olive, "03-no-groups");
   await olive.getByRole("link", { name: "Start a group" }).click();
@@ -161,6 +164,7 @@ await check("wish lists: add, refuse a bad link, edit, remove", async () => {
   await addWish(maria, "Draft", "https://www.example.com/socks");
   await maria.getByText("See link (example.com)").waitFor();
   await button(maria, "Edit Draft").click();
+  assert(await maria.getByLabel("Wish", { exact: true }).evaluate((e) => e === document.activeElement), "the cursor is in the wish");
   await maria.getByLabel("Wish", { exact: true }).fill(wishFor("Maria"));
   await button(maria, "Save wish").click();
   await maria.getByText(wishFor("Maria")).waitFor();
@@ -318,7 +322,8 @@ await check("settings: rename, change password, see devices", async () => {
   await olive.goto("/settings");
   await olive.getByLabel("Name").fill("Olive Renamed");
   await button(olive, "Save name").click();
-  await olive.waitForTimeout(700);
+  await olive.getByText("Name saved.").waitFor();
+  assert.equal(await olive.getByRole("link", { name: "Profile" }).getAttribute("aria-current"), "page");
   assert.equal((await query("select name from user where email = ?", [email("Olive")]))[0][0], "Olive Renamed");
   const other = await visitor();
   await other.goto("/sign-in");
