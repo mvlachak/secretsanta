@@ -11,6 +11,7 @@ export function ProfileForm({ name }: { name: string }) {
   return (
     <ActionForm
       submit="Save name"
+      savedMessage="Name saved."
       onSuccess={() => router.refresh()}
       action={async (form) => {
         const next = String(form.get("name")).trim();
