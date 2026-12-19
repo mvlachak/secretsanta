@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { LegalDetail } from "@/components/legal-blank";
 import { formatDay } from "@/lib/dates";
 import { legal } from "@/lib/legal";
 
@@ -14,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <h1>Privacy</h1>
-      <p>Last updated {formatDay(legal.lastUpdated)}. This app is run by <LegalDetail field="entity" />.</p>
+      <p>Last updated {formatDay(legal.lastUpdated)}. This app is run by {legal.entity}.</p>
       <h2>What we store</h2>
       <ul>
         <li>Your name and email address. If you use a password, we store a scrambled version that can&apos;t be read back.</li>
@@ -42,7 +41,7 @@ export default function PrivacyPage() {
         <li>Delete your account in the same place. Your account and wish lists go straight away. Log entries stay, without your name.</li>
       </ul>
       <h2>Questions</h2>
-      <p>Write to <LegalDetail field="contactEmail" />.</p>
+      <p>Contact <a href={legal.contactUrl}>{legal.entity} on GitHub</a>.</p>
     </>
   );
 }
