@@ -152,6 +152,7 @@ await check("a stranger can't open the group or the system page", async () => {
     assert.equal(res.status(), 404, path);
     assert(!(await eve.content()).includes("Family Christmas"));
   }
+  assert.equal(await eve.locator("footer").count(), 1, "one footer");
   await shot(eve, "05-not-found");
   const html = await (await eve.request.get(invite)).text();
   for (const name of ["Ben Brother", "Maria Cousin", "Nikos Uncle"]) assert(!html.includes(name), `${name} leaked`);
@@ -187,6 +188,11 @@ await check("organiser keeps a couple apart, and only they see it", async () => 
   await button(olive, "Keep apart").click();
   await olive.getByText("Olive Organiser and Ben Brother").waitFor();
   await shot(olive, "07-group-organiser");
+  await olive.getByLabel("First person").selectOption({ label: "Olive Organiser" });
+  await olive.getByLabel("Second person").selectOption({ label: "Maria Cousin" });
+  await button(olive, "Keep apart").click();
+  await olive.getByText("One of them is already in a couple.").waitFor();
+  assert.equal((await query("select count(*) from couples"))[0][0], 1);
   assert(!(await (await ben.request.get(groupUrl)).text()).includes("Couples"));
 });
 
@@ -248,7 +254,8 @@ await check("everyone opens exactly their own match", async () => {
   for (const [page, name] of everyone) {
     await page.goto(groupUrl);
     if (name === "Maria Cousin") await shot(page, "09-sealed-phone");
-    await button(page, "Open your gift").click();
+    if (name === "Maria Cousin") await page.locator("main button[aria-hidden]").click(); // taps the box itself
+    else await button(page, "Open your gift").click();
     await page.getByRole("heading", { level: 2, name: matches[name] }).waitFor();
     const html = await (await page.request.get(groupUrl)).text();
     for (const [, other] of everyone) {
@@ -269,6 +276,8 @@ await check("drawing again seals every gift and stays fair", async () => {
   await button(ben, "Open your gift").waitFor();
 });
 await check("deleting an account undoes the draw and tells the group", async () => {
+  const sneaky = await nikos.request.post("/api/auth/delete-user", { data: {}, headers: { origin: base } });
+  assert.equal(sneaky.status(), 400, "the server insists on the password");
   await nikos.goto("/settings/account");
   await button(nikos, "Delete my account").click();
   await nikos.getByLabel("Type your email to confirm").fill("wrong@example.test");
@@ -331,6 +340,7 @@ await check("only the owner sees the system page, and it names no matches", asyn
   await olive.goto("/settings/system");
   await olive.getByText("What's happened").waitFor();
   await olive.getByText("A deleted account deleted their account").waitFor();
+  await olive.getByText("Maria Cousin signed up").waitFor();
   await shot(olive, "13-system");
   const html = await olive.content();
   assert(!html.includes(process.env.DATABASE_PROXY_TOKEN) && !html.includes(process.env.BETTER_AUTH_SECRET ?? "unset"));

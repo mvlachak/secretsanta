@@ -44,7 +44,7 @@ export default async function SecurityPage() {
             devices={sessions.map((s) => ({
               id: s.id,
               name: deviceName(s.userAgent),
-              detail: `Last used ${formatMoment(new Date(s.updatedAt))}`,
+              detail: `Signed in ${formatMoment(new Date(s.createdAt))}`,
               isCurrent: s.id === current?.session.id,
             }))}
           />

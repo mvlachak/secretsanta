@@ -179,10 +179,12 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
         <Card>
           <CardHeader>
             <CardTitle><h2>Couples</h2></CardTitle>
-            <CardDescription>Pairs who shouldn&apos;t get each other. Only you can see this list.</CardDescription>
+            <CardDescription>Pairs who shouldn&apos;t get each other. Each person can be in one. Only you can see this list.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
-            {couples.length > 0 && (
+            {couples.length === 0 ? (
+              <p className="text-muted-foreground">Nobody&apos;s kept apart yet. Anyone can draw anyone.</p>
+            ) : (
               <ul className="flex flex-col gap-3">
                 {couples.map((couple) => {
                   const pair = members

@@ -170,18 +170,23 @@ export async function updateWish(groupId: string, wishId: string, form: FormData
   const { user, memberId } = await asMember(groupId);
   const input = readWish(form);
   if ("error" in input) return { error: input.error as string };
-  await db
+  const updated = await db
     .update(wishes)
     .set(input.values!)
-    .where(and(eq(wishes.id, z.string().parse(wishId)), eq(wishes.memberId, memberId)));
+    .where(and(eq(wishes.id, z.string().parse(wishId)), eq(wishes.memberId, memberId)))
+    .run();
+  if (changes(updated) === 0) return { error: "That wish has been removed. Refresh the page to see your list." };
   await logActivity("wish.updated", user.id);
   return done(groupId);
 }
 
 export async function removeWish(groupId: string, wishId: string): Promise<ActionResult> {
   const { user, memberId } = await asMember(groupId);
-  await db.delete(wishes).where(and(eq(wishes.id, z.string().parse(wishId)), eq(wishes.memberId, memberId)));
-  await logActivity("wish.removed", user.id);
+  const gone = await db
+    .delete(wishes)
+    .where(and(eq(wishes.id, z.string().parse(wishId)), eq(wishes.memberId, memberId)))
+    .run();
+  if (changes(gone) > 0) await logActivity("wish.removed", user.id);
   return done(groupId);
 }
 
@@ -192,7 +197,16 @@ export async function addCouple(groupId: string, form: FormData): Promise<Action
   const inGroup = new Set((await getMembers(groupId)).map((m) => m.id));
   if (!inGroup.has(memberAId) || !inGroup.has(memberBId)) return { error: "Choose two people." };
   if (memberAId === memberBId) return { error: "Choose two different people." };
-  await db.insert(couples).values({ groupId, memberAId, memberBId }).onConflictDoNothing();
+  // One couple each. Otherwise an organiser could rule out pairs until only one
+  // draw is possible, and know everybody's match.
+  const added = await db.run(sql`
+    insert into couples (id, group_id, member_a_id, member_b_id)
+    select ${crypto.randomUUID()}, ${groupId}, ${memberAId}, ${memberBId}
+    where not exists (
+      select 1 from couples where group_id = ${groupId}
+        and (member_a_id in (${memberAId}, ${memberBId}) or member_b_id in (${memberAId}, ${memberBId}))
+    )`);
+  if (changes(added) === 0) return { error: "One of them is already in a couple. Each person can be in one." };
   await logActivity("couple.added", user.id);
   return done(groupId);
 }
@@ -200,8 +214,11 @@ export async function addCouple(groupId: string, form: FormData): Promise<Action
 export async function removeCouple(groupId: string, coupleId: string): Promise<ActionResult> {
   const { user, group } = await asOrganiser(groupId);
   if (group.drawnAt) return { error: ALREADY_DRAWN };
-  await db.delete(couples).where(and(eq(couples.id, z.string().parse(coupleId)), eq(couples.groupId, groupId)));
-  await logActivity("couple.removed", user.id);
+  const gone = await db
+    .delete(couples)
+    .where(and(eq(couples.id, z.string().parse(coupleId)), eq(couples.groupId, groupId)))
+    .run();
+  if (changes(gone) > 0) await logActivity("couple.removed", user.id);
   return done(groupId);
 }
 
@@ -271,7 +288,9 @@ export async function openMyMatch(groupId: string): Promise<{ name: string } | {
   const { user, memberId } = await asMember(groupId);
   const match = await getMyMatch(groupId, user.id);
   if (!match) return { error: "The draw has changed. Refresh the page." };
-  if (!match.openedAt)
+  if (!match.openedAt) {
     await db.update(matches).set({ openedAt: new Date() }).where(eq(matches.giverId, memberId));
+    await logActivity("gift.opened", user.id);
+  }
   return { name: match.name };
 }

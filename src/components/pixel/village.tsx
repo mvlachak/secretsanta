@@ -1,4 +1,5 @@
-// A row of snowy cottages with lit windows, drawn on a 320 by 64 pixel grid.
+// A row of snowy cottages with lit windows, drawn on a 320 by 64 pixel grid
+// and repeated to fill any width.
 const houses = [
   { x: 14, w: 34, h: 18, wall: "wall", roof: "red" },
   { x: 74, w: 26, h: 24, wall: "wall-2", roof: "plum" },
@@ -12,13 +13,8 @@ const GROUND = 54;
 
 export function Village({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 320 64"
-      preserveAspectRatio="xMidYMax slice"
-      shapeRendering="crispEdges"
-      className={className}
-      aria-hidden
-    >
+    <svg shapeRendering="crispEdges" className={className} aria-hidden>
+      <pattern id="village" width={640} height={128} patternUnits="userSpaceOnUse" viewBox="0 0 320 64">
       {trees.map((x) => (
         <g key={x}>
           <rect x={x + 5} y={GROUND - 4} width={2} height={4} style={fill("hair")} />
@@ -56,6 +52,8 @@ export function Village({ className }: { className?: string }) {
       {[10, 62, 118, 190, 250, 300].map((x) => (
         <rect key={x} x={x} y={GROUND + 3} width={12} height={2} style={fill("snow")} />
       ))}
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#village)" />
     </svg>
   );
 }

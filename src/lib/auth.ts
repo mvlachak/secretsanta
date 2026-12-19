@@ -1,7 +1,8 @@
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { count } from "drizzle-orm";
+import { and, count, eq, isNotNull } from "drizzle-orm";
 import { db } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
 import { appUrl, googleEnabled, trustedOrigins } from "@/lib/env";
@@ -45,6 +46,19 @@ export const auth = betterAuth({
       },
     },
   },
+  hooks: {
+    // Left to itself, the library only checks a password if one is sent.
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/delete-user" || ctx.body?.password) return;
+      const session = await getSessionFromCtx(ctx);
+      if (!session) return;
+      const withPassword = await db.$count(
+        schema.account,
+        and(eq(schema.account.userId, session.user.id), isNotNull(schema.account.password)),
+      );
+      if (withPassword > 0) throw new APIError("BAD_REQUEST", { message: "Enter your password to delete your account." });
+    }),
+  },
   databaseHooks: {
     user: {
       create: {
@@ -52,6 +66,9 @@ export const auth = betterAuth({
         before: async (user) => {
           const [row] = await db.select({ n: count() }).from(schema.user);
           return { data: { ...user, role: row.n === 0 ? "admin" : "user" } };
+        },
+        after: async (user) => {
+          await db.insert(schema.activityLog).values({ action: "account.created", userId: user.id });
         },
       },
     },
