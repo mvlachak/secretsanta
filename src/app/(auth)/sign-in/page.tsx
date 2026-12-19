@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth-form";
-import { getSession, safeNext } from "@/lib/auth-guards";
+import { getSession } from "@/lib/auth-guards";
+import { safeNext } from "@/lib/safe-next";
 import { googleEnabled } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Sign in" };
