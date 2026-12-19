@@ -12,6 +12,7 @@ Refer to [VISION.md](VISION.md) for the project goals, who it's for and the wish
 ## Vercel and environments
 
 - Use the Vercel CLI to set up project dependencies (databases, storage, other services) for development, preview and production.
-- Do not use Neon.
+- Do not use Neon or Docker, including for local development.
+- For databases, use Cloudflare (Workers and its database products) or Google products.
 - The agent manages environment variables on the user's behalf, through the Vercel CLI, in all three environments. Don't ask the user to set them by hand.
 - Never commit environment variable values or print them in chat, issues or pull requests.
