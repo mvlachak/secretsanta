@@ -229,7 +229,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
         <Card>
           <CardHeader><CardTitle><h2>Group details</h2></CardTitle></CardHeader>
           <CardContent>
-            <ActionForm action={updateGroup.bind(null, id)} submit="Save details" variant="secondary">
+            <ActionForm action={updateGroup.bind(null, id)} submit="Save details" savedMessage="Details saved." variant="secondary">
               <GroupFields name={group.name} budget={group.budget} exchangeDate={group.exchangeDate} />
             </ActionForm>
           </CardContent>

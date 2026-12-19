@@ -42,7 +42,7 @@ export default async function HomePage() {
             Draw names with your family, friends or team. Everyone sees their own match and nobody
             else&apos;s, not even the person who organised it. It&apos;s free.
           </p>
-          <LinkButton size="lg" href="/groups/new">
+          <LinkButton size="lg" href={signedIn ? "/groups/new" : "/sign-up?next=/groups/new"}>
             Start a group
           </LinkButton>
           <div className="flex items-end gap-3 sm:gap-6" aria-hidden>

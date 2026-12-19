@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SettingsNav } from "@/components/settings/settings-nav";
 import { requireUser } from "@/lib/auth-guards";
 
 export default async function SettingsLayout({ children }: { children: React.ReactNode }) {
@@ -13,11 +13,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
     <>
       <div className="flex flex-col gap-4">
         <h1 className="font-heading text-4xl">Settings</h1>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-heading text-xl" aria-label="Settings">
-          {links.map(([href, label]) => (
-            <Link key={href} href={href} className="text-highlight underline underline-offset-4">{label}</Link>
-          ))}
-        </nav>
+        <SettingsNav links={links} />
       </div>
       {children}
     </>
