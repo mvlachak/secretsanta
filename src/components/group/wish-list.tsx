@@ -28,7 +28,9 @@ export function WishList({ groupId, wishes }: { groupId: string; wishes: Wish[] 
   const [editing, setEditing] = useState<string>();
   return (
     <div className="flex flex-col gap-6">
-      {wishes.length > 0 && (
+      {wishes.length === 0 ? (
+        <p className="text-muted-foreground">Nothing on your list yet. Give your Santa a hint.</p>
+      ) : (
         <ul className="flex flex-col gap-4">
           {wishes.map((wish) => (
             <li key={wish.id} className="border-b-3 border-muted pb-4">

@@ -17,6 +17,8 @@ export const activityLabels = {
   "draw.done": "held the draw",
   "draw.repeated": "held the draw again",
   "draw.undone": "undid the draw",
+  "gift.opened": "opened their gift",
+  "account.created": "signed up",
   "account.deleted": "deleted their account",
 } as const;
 

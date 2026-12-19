@@ -50,6 +50,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             This deletes your account and all your wish lists straight away. It can&apos;t be undone.
             {groups.length > 0 &&
               ` You'll leave ${groups.length === 1 ? "your group" : `all ${groups.length} of your groups`}. Any you organise pass to whoever joined first, and any finished draw you're part of is undone.`}
+            {groups.some((g) => g.memberCount === 1) && " Groups with nobody else in them are deleted."}
           </CardDescription>
         </CardHeader>
         <CardContent><DeleteAccount email={user.email} hasPassword={hasPassword} /></CardContent>
