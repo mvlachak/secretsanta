@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-pixel);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-highlight: var(--highlight);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #12183a;
+  --foreground: #fff3d6;
+  --card: #1c2654;
+  --card-foreground: #fff3d6;
+  --popover: #1c2654;
+  --popover-foreground: #fff3d6;
+  --primary: #c32f47;
+  --primary-foreground: #fff8e8;
+  --secondary: #2f3d7d;
+  --secondary-foreground: #fff3d6;
+  --muted: #27336b;
+  --muted-foreground: #bcc5ea;
+  --accent: #2f3d7d;
+  --accent-foreground: #fff3d6;
+  --success: #20754a;
+  --success-foreground: #fff8e8;
+  --highlight: #ffc857;
+  --destructive: #ff9a9a;
+  --border: #8b9be0;
+  --input: #8b9be0;
+  --ring: #ffc857;
+  --radius: 0rem;
+
+  /* Pixel artwork. */
+  --pixel-skin-1: #ffd9b0;
+  --pixel-skin-2: #c98a5b;
+  --pixel-skin-3: #7d4e33;
+  --pixel-red: #d8405a;
+  --pixel-green: #3fa56c;
+  --pixel-gold: #ffc857;
+  --pixel-blue: #5b7fe0;
+  --pixel-plum: #a05cc0;
+  --pixel-cream: #fff3d6;
+  --pixel-dark: #0b0f28;
+  --pixel-hair: #5a3a28;
+  --pixel-wall: #4a3350;
+  --pixel-wall-2: #36406f;
+  --pixel-snow: #dfe8ff;
+  --pixel-snow-shade: #a9b8ea;
+  --pixel-pine: #1f5a45;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring;
+  }
+}
+
+/* A chunky border with the corners notched out, like a game's dialogue box. */
+@utility pixel-frame {
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 0 var(--border),
+    0 4px 0 0 var(--border),
+    -4px 0 0 0 var(--border),
+    4px 0 0 0 var(--border);
+}
+
+/* A raised button: light edge above, dark edge below. Pressing flattens it. */
+@utility pixel-button {
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 0 var(--pixel-dark),
+    0 4px 0 0 var(--pixel-dark),
+    -4px 0 0 0 var(--pixel-dark),
+    4px 0 0 0 var(--pixel-dark),
+    inset 0 3px 0 0 rgb(255 255 255 / 25%),
+    inset 0 -3px 0 0 rgb(0 0 0 / 25%);
+  &:active {
+    box-shadow:
+      0 -4px 0 0 var(--pixel-dark),
+      0 4px 0 0 var(--pixel-dark),
+      -4px 0 0 0 var(--pixel-dark),
+      4px 0 0 0 var(--pixel-dark),
+      inset 0 3px 0 0 rgb(0 0 0 / 25%);
+  }
+}
+
+/* Two layers of falling square snowflakes, behind everything. */
+.snow::before,
+.snow::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+.snow::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='%23dfe8ff'%3E%3Cpath d='M20 30h4v4h-4zM130 12h4v4h-4zM84 96h4v4h-4zM204 72h4v4h-4zM40 168h4v4h-4zM160 140h4v4h-4zM108 210h4v4h-4zM220 196h4v4h-4z'/%3E%3C/svg%3E");
+  opacity: 0.55;
+  animation: snow-fall 24s steps(60) infinite;
+}
+.snow::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%238b9be0'%3E%3Cpath d='M60 40h2v2h-2zM190 90h2v2h-2zM20 200h2v2h-2zM270 30h2v2h-2zM130 270h2v2h-2zM240 220h2v2h-2zM100 140h2v2h-2z'/%3E%3C/svg%3E");
+  animation: snow-fall-far 50s steps(80) infinite;
+}
+@keyframes snow-fall {
+  to {
+    background-position: 24px 240px;
+  }
+}
+@keyframes snow-fall-far {
+  to {
+    background-position: -20px 320px;
+  }
+}
+
+@utility animate-bob {
+  animation: bob 1.2s steps(2) infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

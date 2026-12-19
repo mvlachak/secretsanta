@@ -44,6 +44,10 @@ try {
     assert.equal(res.status, 200, JSON.stringify(res.body));
     assert.deepEqual(res.body.results[2].rows, [[1]]);
   });
+  await check("changed rows are counted", async () => {
+    const res = await call("/query", { sql: `update ${table} set id = 1 where id = 1`, method: "run" });
+    assert.equal(res.body.changes, 1);
+  });
   await check("a failed batch changes nothing", async () => {
     const res = await call("/batch", {
       queries: [
