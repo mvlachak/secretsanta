@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   unit:
-    name: Lint, types and unit tests
+    name: Lint, types, tests and build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,3 +27,4 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npx next build

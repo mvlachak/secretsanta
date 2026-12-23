@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { MAX_NAME } from "@/lib/account-rules";
 import { authClient } from "@/lib/auth-client";
 
 const googleErrors: Record<string, string> = {
@@ -89,7 +90,7 @@ export function AuthForm({
             {isNew && (
               <Field>
                 <FieldLabel htmlFor="name">Name</FieldLabel>
-                <Input id="name" name="name" autoComplete="name" required maxLength={50} />
+                <Input id="name" name="name" autoComplete="name" required maxLength={MAX_NAME} />
               </Field>
             )}
             <Field>

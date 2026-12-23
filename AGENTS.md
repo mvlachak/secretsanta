@@ -16,6 +16,7 @@ Refer to [VISION.md](VISION.md) for the project goals, who it's for and the wish
 - For databases, use Cloudflare (Workers and its database products) or Google products.
 - The agent manages environment variables on the user's behalf, through the Vercel CLI, in all three environments. Don't ask the user to set them by hand.
 - Never commit environment variable values or print them in chat, issues or pull requests.
+- The repository is public. Commit with a GitHub `noreply` address, and never put a real person's email or name in code, tests or screenshots.
 
 ## The app
 
@@ -45,7 +46,8 @@ Colours, type, spacing and corners come from its tokens.
 - Joining, leaving and removing check "not drawn yet" inside the SQL statement, so they can't race the draw.
 - Migrations only, never `drizzle-kit push`. Don't edit a migration that has been applied, or `auth-schema.ts`:
   regenerate that with `npx auth@latest generate --config src/lib/auth.ts --output src/lib/db/auth-schema.ts`.
-- The app sends no email yet, so nothing may assume an email address is verified.
+- The app sends no email yet, so nothing may assume a password account's address is verified.
+- Admins come from `ADMIN_EMAILS`, checked once when an account is created, and only for addresses Google has verified.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

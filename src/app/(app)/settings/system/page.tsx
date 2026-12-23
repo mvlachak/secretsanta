@@ -27,7 +27,7 @@ export default async function SystemPage() {
       <Card>
         <CardHeader>
           <CardTitle><h2>What&apos;s set up</h2></CardTitle>
-          <CardDescription>Only you can see this page, because yours was the first account.</CardDescription>
+          <CardDescription>Only the app&apos;s admins can see this page.</CardDescription>
         </CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
