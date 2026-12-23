@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <h1>Privacy</h1>
-      <p>Last updated {formatDay(legal.lastUpdated)}. This app is run by {legal.entity}.</p>
+      <p>Last updated {formatDay(legal.lastUpdated)}. This app is run by <a href={legal.contactUrl}>{legal.entity}</a>.</p>
       <h2>What we store</h2>
       <ul>
         <li>Your name and email address. If you use a password, we store a scrambled version that can&apos;t be read back.</li>

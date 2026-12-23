@@ -11,5 +11,6 @@ export async function getSystemStatus() {
     { name: "Google sign-in", ready: googleEnabled, hint: "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET (always off on preview links)" },
     { name: "Sign-in secret", ready: Boolean(process.env.BETTER_AUTH_SECRET), hint: "BETTER_AUTH_SECRET" },
     { name: "Public address", ready: Boolean(process.env.APP_URL), hint: "APP_URL" },
+    { name: "Admin list", ready: Boolean(process.env.ADMIN_EMAILS?.trim()), hint: "ADMIN_EMAILS" },
   ];
 }

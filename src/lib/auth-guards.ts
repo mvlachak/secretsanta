@@ -12,7 +12,7 @@ export async function requireUser() {
   return session.user;
 }
 
-/** Anyone but the app's owner gets a plain "not found". */
+/** Anyone but an admin gets a plain "not found". */
 export async function requireAdmin() {
   const user = await requireUser();
   if (user.role !== "admin") notFound();
